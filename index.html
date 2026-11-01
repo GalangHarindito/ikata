@@ -89,7 +89,7 @@ h1,h2,h3,.num{
   letter-spacing:-.02em;
   text-wrap:balance;
 }
-h2{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:14px}
 h3{font-size:19px}
 .num{font-variant-numeric:tabular-nums}
 p{margin:0 0 1em}
@@ -168,7 +168,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 #ft{margin-top:auto}
 .bento{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);align-items:start}
 .bento>*{grid-column:span 12}
-.bento .hero,.bento .ad{margin:0}
+.bento > .hero,.bento > .ad,.bento .sp4 > .ad,.bento .sp6 > .ad{margin:0}
 .evr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 
 /* ---------- demo bar ---------- */
@@ -241,6 +241,20 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 #acct{display:flex;gap:8px;align-items:center}
 #acct .ax{order:-1}
 .ax{display:none}
+.nm{
+  max-width:110px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  display:inline-block;
+  vertical-align:middle;
+}
+#acct .ch{
+  padding:3px 8px;
+  font-size:10px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
 #nav{display:none;width:100%;flex-direction:column;border-top:1px solid var(--ln-soft);padding:8px 0 12px;order:5;gap:2px}
 #hd.open #nav{display:flex}
 .nv{
@@ -271,8 +285,8 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   background:var(--cd);
   color:var(--sl);
   border:1px solid var(--ln);
-  padding:5px 12px;
-  font-size:12px;
+  padding:4px 9px;
+  font-size:11.5px;
   min-height:0;
   border-radius:0;
   font-weight:700;
@@ -426,6 +440,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   justify-content:space-between;
   background:linear-gradient(135deg,var(--sul-soft),var(--cd) 72%);
   box-shadow:var(--sh-1);
+  margin:14px 0;
 }
 .ad .ch{background:var(--cd);border-color:color-mix(in srgb,var(--sul) 45%,var(--ln))}
 .ad a{
@@ -734,7 +749,10 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 }
 @media(min-width:900px){
   #bg,.mx{display:none}
-  #acct{order:2}
+  .hw{flex-wrap:nowrap}
+  .wm{margin-right:0;flex-shrink:0}
+  #acct{order:2;flex-shrink:0;gap:6px}
+  #acct button{padding:5px 11px;font-size:13px;min-height:32px}
   .ax{display:flex;gap:6px}
   #nav{
     display:flex;
@@ -745,10 +763,11 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
     padding:0;
     gap:2px;
     align-items:center;
-    margin:0 auto 0 10px;
+    margin:0 auto 0 8px;
+    flex-shrink:1;
+    min-width:0;
   }
-  .wm{margin-right:0}
-  .nv{padding:8px 11px;font-size:14.5px;min-height:38px}
+  .nv{padding:7px 9px;font-size:13.5px;min-height:34px;white-space:nowrap}
   .dd{position:relative}
   .dd>.mb{display:block}
   .ddm{
@@ -767,6 +786,18 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   .dd:hover .ddm,.dd:focus-within .ddm{display:block}
   .ddm .nv{white-space:nowrap;border-radius:10px}
   .fw{grid-template-columns:1.1fr 2fr;gap:36px}
+}
+@media(min-width:900px) and (max-width:1120px){
+  .hw{gap:6px;padding:10px 14px}
+  .nv{padding:6px 7px;font-size:13px}
+  #acct{gap:4px}
+  .nm{max-width:85px}
+}
+@media(min-width:900px) and (max-width:980px){
+  .nm{display:none}
+  #um{padding:3px 4px 3px 3px !important}
+  #acct .ch{display:none}
+}
   .hh{grid-template-columns:1.15fr 1fr}
   .hp{min-height:272px}
   .sp3{grid-column:span 3}
@@ -963,7 +994,7 @@ let DM=0;
 const langSw=c=>`<div class="${c}" role="group" aria-label="Language">${["en","id"].map(l=>`<button class="lb ${S.lang==l?"on":""}" data-act="lang" data-l="${l}" aria-pressed="${S.lang==l}">${l.toUpperCase()}</button>`).join("")}</div>`;
 const footHTML=()=>{const L=(r,l)=>`<a href="#${r}">${l}</a>`,id=S.lang=="id";return`<div class="fw"><div><b class="fq">IKATA 2.0</b><p class="sm">Alumni of Mining Engineering, UPN Veteran Yogyakarta.</p><p class="sm">Demo data. No real members or payments.</p></div><nav class="fc" aria-label="Footer"><div><b>${id?"Informasi":"Information"}</b>${L("home",t("home"))}${L("news",t("news"))}${L("articles",t("articles"))}${L("events",t("events"))}</div><div><b>${t("jobs")}</b>${LW.map(x=>L(x[0],x[4])).join("")}</div><div><b>${id?"Lainnya":"More"}</b>${L("library",t("library"))}${L("merch",t("merch"))}${L("pengurus",t("pengurus"))}${L("business",t("business"))}${L("about",t("about"))}</div></nav></div><div class="fl">\u00a9 2026 IKATA UPN Veteran Yogyakarta \u00b7 Prototype</div>`};
 const navHTML=p=>{const A=(r,l)=>`<a class="nv ${p==r?"on":""}" href="#${r}" ${p==r?'aria-current="page"':""}>${l}</a>`,cp=p.startsWith("lowongan"),more=["merch","pengurus","business","about"];
-return A("home",t("home"))+A("news",t("news"))+A("articles",t("articles"))+A("events",t("events"))+`<div class="dd"><a class="nv ${cp?"on":""}" href="#lowongan-pekerjaan">${t("jobs")} <span aria-hidden="true">\u25be</span></a><div class="ddm">${LW.map(x=>A(x[0],x[4])).join("")}</div></div>`+A("library",t("library"))+`<div class="dd"><button class="nv mb ${more.includes(p)?"on":""}" aria-haspopup="true">More <span aria-hidden="true">\u25be</span></button><div class="ddm">${more.map(r=>A(r,t(r))).join("")}</div></div><div class="mx">${langSw("ml")}${S.st?`<button class="nv" data-act="bell">Alerts ${S.notes.filter(n=>!n.r).length}</button>`:""}${S.inbox.length?`<button class="nv" data-act="inbox">${t("inbox")} ${S.inbox.length}</button>`:""}</div>`};
+return A("home",t("home"))+A("news",t("news"))+A("articles",t("articles"))+A("events",t("events"))+`<div class="dd"><a class="nv ${cp?"on":""}" href="#lowongan-pekerjaan">${t("jobs")} <span aria-hidden="true">\u25be</span></a><div class="ddm">${LW.map(x=>A(x[0],x[4])).join("")}</div></div>`+A("library",t("library"))+`<div class="dd"><button class="nv mb ${more.includes(p)?"on":""}" aria-haspopup="true">${S.lang=="id"?"Lainnya":"More"} <span aria-hidden="true">\u25be</span></button><div class="ddm">${more.map(r=>A(r,t(r))).join("")}</div></div><div class="mx">${langSw("ml")}${S.st?`<button class="nv" data-act="bell">Alerts ${S.notes.filter(n=>!n.r).length}</button>`:""}${S.inbox.length?`<button class="nv" data-act="inbox">${t("inbox")} ${S.inbox.length}</button>`:""}</div>`};
 let JS=null;
 const jobSplit=R=>{const sel=R.find(x=>x[1]==JS)||R[0],j=sel[0],ap=S.apps.includes(j.title),can=j.apply&&j.kind!="Scholarship";
 return`<div class="bento"><div class="sp5">${R.map(x=>{const o=x[0],on=x[1]==sel[1];return`<button class="jl ${on?"on":""}" data-act="jsel" data-i="${x[1]}" aria-pressed="${on}"><span class="av" style="margin:0">${ini(o.org)}</span><span style="flex:1;text-align:left"><b>${esc(o.title)}</b><br><span class="sm">${esc(o.org)}</span></span></button>`}).join("")}</div><div class="cd sp7" id="jd" style="align-self:start">${stripe}<div class="pd"><h2>${esc(j.title)}</h2><p class="sm">${esc(j.org)} \u00b7 ${j.kind}</p><p>${lockChip(j.vis)}${j.kind=="Final project"?'<span class="ch">Students</span>':""}</p><h3>Description</h3><p>${esc(j.desc)}</p><h3>Details</h3><div class="row"><span>Type</span><b>${j.kind}</b></div><div class="row"><span>Who can see it</span><b>${["Public","Members","Verified only"][j.vis]}</b></div><div class="row"><span>How to apply</span><b>${can?"In the portal":"Outside the portal"}</b></div><p>${can?(ap?`<b class="up">Applied</b>`:`<button data-act="japply" data-i="${sel[1]}">Apply</button>`):""}</p></div></div></div>`};
