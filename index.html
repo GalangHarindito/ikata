@@ -40,6 +40,12 @@
   --sh-3:0 32px 80px -32px rgba(14,26,34,.42);
   --ring:0 0 0 3px color-mix(in srgb,var(--sul) 60%,transparent);
   --ease:cubic-bezier(.2,.75,.25,1);
+  --fs-body:clamp(15.5px,.1vw + 15.2px,16px);
+  --fs-small:clamp(13px,.1vw + 12.7px,13.5px);
+  --fs-lead:clamp(16px,.22vw + 15.3px,17px);
+  --fs-h1:clamp(30px,2.9vw + 20.8px,54px);
+  --fs-h2:clamp(22px,1.2vw + 18.2px,30px);
+  --fs-h3:clamp(17px,.25vw + 16.2px,19px);
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
@@ -61,12 +67,14 @@
 }
 
 /* ---------- base ---------- */
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{
   margin:0;
   color:var(--ink);
-  font:16px/1.65 var(--font-body);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:1.65;
   background-color:var(--sf);
   background-image:
     radial-gradient(1200px 540px at 96% -8%,color-mix(in srgb,var(--sul) 13%,transparent),transparent 62%),
@@ -89,8 +97,8 @@ h1,h2,h3,.num{
   letter-spacing:-.02em;
   text-wrap:balance;
 }
-h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:14px}
-h3{font-size:19px}
+h2{font-size:var(--fs-h2);font-weight:800;margin-bottom:14px}
+h3{font-size:var(--fs-h3)}
 .num{font-variant-numeric:tabular-nums}
 p{margin:0 0 1em}
 a{color:inherit;text-decoration-color:color-mix(in srgb,var(--mal) 45%,transparent);text-underline-offset:3px}
@@ -169,7 +177,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 .bento{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);align-items:start}
 .bento>*{grid-column:span 12}
 .bento > .hero,.bento > .ad,.bento .sp4 > .ad,.bento .sp6 > .ad{margin:0}
-.evr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.evr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 
 /* ---------- demo bar ---------- */
 #demo{
@@ -301,7 +309,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 /* ---------- footer ---------- */
 #ft{border-top:1px solid var(--ln);background:color-mix(in srgb,var(--cd) 62%,transparent)}
 .fw{max-width:1160px;margin:0 auto;padding:38px 18px 30px;display:grid;gap:26px}
-.fq{font:800 24px var(--font-display);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.fq{font-family:var(--font-display);font-weight:800;font-size:clamp(20px,2.2vw + 15px,24px);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
 .fc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px}
 .fc div{display:flex;flex-direction:column;gap:4px}
 .fc b{margin-bottom:6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
@@ -332,7 +340,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 }
 .hero>div:last-child{padding:clamp(24px,4vw,44px)}
 .hero h1{
-  font-size:clamp(32px,5.2vw,54px);
+  font-size:var(--fs-h1);
   max-width:15ch;
   font-weight:800;
   letter-spacing:-.035em;
@@ -343,7 +351,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   background-clip:text;
   color:transparent;
 }
-.hero p{color:var(--ink-soft);max-width:52ch;font-size:17px}
+.hero p{color:var(--ink-soft);max-width:52ch;font-size:var(--fs-lead)}
 .hero .ch{margin-top:4px}
 .cd{
   background:var(--cd);
@@ -354,7 +362,8 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   transition:box-shadow .25s var(--ease),border-color .25s var(--ease);
 }
 .cd:hover{box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--sl) 26%,var(--ln))}
-.pd{padding:20px 22px}
+.pd{padding:clamp(16px,2vw,20px) clamp(16px,2.4vw,22px)}
+.pd>h1{font-size:clamp(24px,2.6vw + 16px,34px);line-height:1.15}
 .ch{
   display:inline-flex;
   align-items:center;
@@ -372,7 +381,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   line-height:1.6;
   vertical-align:middle;
 }
-.sm{font-size:13.5px;color:var(--sl);line-height:1.55}
+.sm{font-size:var(--fs-small);color:var(--sl);line-height:1.55}
 .row{
   display:flex;
   justify-content:space-between;
@@ -383,6 +392,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 }
 .row:last-child{border-bottom:0}
 .row .sm{display:inline-block}
+.row>span{min-width:0;overflow-wrap:anywhere}
 .up{color:var(--mal);font-weight:700;white-space:nowrap}
 .dn{color:var(--dg);font-weight:700;white-space:nowrap}
 .er{color:var(--dg);font-size:12.5px;font-weight:600;display:block;min-height:1.1em}
@@ -410,18 +420,18 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   background:var(--cd);
   transform:translateY(-50%);
 }
-.tk .d b{display:block;font:800 32px var(--font-display);line-height:1;letter-spacing:-.02em}
+.tk .d b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1;letter-spacing:-.02em}
 .tk .d span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 
 /* stats & podium */
 .stat{border-radius:var(--r-md);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
-.stat b{font:800 30px var(--font-display);letter-spacing:-.02em;line-height:1.1}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,4vw,30px);letter-spacing:-.02em;line-height:1.1}
 .pod{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
 .pod .rk{text-align:center}
 .pod .rk b{display:block;margin-top:2px}
 .rk{border-radius:var(--r-md);padding:16px;border:1px solid var(--ln);background:var(--cd);box-shadow:var(--sh-1)}
 .bento>.rk{align-self:stretch}
-.rk .num{font-size:46px;line-height:1;letter-spacing:-.04em}
+.rk .num{font-size:clamp(26px,3.4vw + 15.5px,46px);line-height:1;letter-spacing:-.04em}
 .rk1{
   border-color:color-mix(in srgb,var(--sul) 70%,var(--ln));
   background:linear-gradient(180deg,var(--sul-soft),var(--cd) 78%);
@@ -453,7 +463,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   padding-bottom:1px;
 }
 .ad a:hover{color:var(--mal);border-color:var(--mal)}
-.ad-big{padding:30px;font-size:17px;min-height:160px;position:relative;overflow:hidden;isolation:isolate}
+.ad-big{padding:clamp(20px,3vw,30px);font-size:var(--fs-lead);min-height:160px;position:relative;overflow:hidden;isolation:isolate}
 .ad-big::before{
   content:"";
   position:absolute;
@@ -484,15 +494,16 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   background:var(--cd);
   border:1px solid var(--ln);
   border-radius:var(--r-lg);
-  padding:26px;
+  padding:clamp(18px,3vw,26px);
   max-width:440px;
   width:100%;
   max-height:88vh;
+  max-height:88dvh;
   overflow:auto;
   box-shadow:var(--sh-3);
   animation:pop .28s var(--ease);
 }
-.md h2{font-size:26px}
+.md h2{font-size:clamp(21px,3vw + 12px,26px)}
 .md:focus,.md:focus-visible{outline:none}
 .md .row>span:last-child{flex:none;white-space:nowrap}
 .md label{display:block;margin:12px 0 4px;font-size:13.5px;font-weight:600}
@@ -511,9 +522,11 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   padding:11px 20px;
   border-radius:999px;
   z-index:70;
-  font-size:14px;
+  font-size:clamp(13px,.3vw + 12.2px,14px);
   font-weight:600;
   box-shadow:var(--sh-3);
+  max-width:calc(100vw - 24px);
+  text-align:center;
   animation:toastin .3s var(--ease);
 }
 #toast[hidden]{display:none}
@@ -573,14 +586,14 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 /* ---------- certificate ---------- */
 .cert{
   border:6px double var(--ink);
-  padding:34px 28px;
+  padding:clamp(20px,4.5vw,34px) clamp(14px,4vw,28px);
   text-align:center;
   background:
     radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--sul) 12%,transparent),transparent 60%),
     var(--cd);
   border-radius:6px;
 }
-.cert h2{font-size:32px}
+.cert h2{font-size:clamp(23px,4.5vw + 8px,32px)}
 
 /* ---------- market ticker ---------- */
 .mk{
@@ -742,7 +755,6 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   .dmb{padding:6px 12px;gap:8px}
   .dmb>span{display:none}
   .ad{flex-direction:column;align-items:flex-start}
-  .hero p{font-size:16px}
 }
 @media(min-width:640px) and (max-width:899px){
   .sp3,.sp4{grid-column:span 6}
@@ -798,6 +810,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   #um{padding:3px 4px 3px 3px !important}
   #acct .ch{display:none}
 }
+@media(min-width:900px){
   .hh{grid-template-columns:1.15fr 1fr}
   .hp{min-height:272px}
   .sp3{grid-column:span 3}
@@ -820,7 +833,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   .bento>.cd.sp7:not(#jd)>.pd{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
   .bento>.cd.sp7:not(#jd)>.pd>.ch{align-self:flex-start}
   .bento>.cd.sp7:not(#jd)>.pd>button{align-self:flex-start}
-  .bento>.cd.sp7:not(#jd) h2{font-size:34px;max-width:18ch}
+  .bento>.cd.sp7:not(#jd) h2{font-size:clamp(24px,2vw + 18px,34px);max-width:18ch}
   #app{padding-top:4px}
 }
 @media(pointer:coarse){
@@ -831,6 +844,49 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 @media(max-width:600px){
   .mk{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}
   .mkl{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ln-soft);padding:0 0 8px}
+}
+@media(max-width:480px){
+  main{padding:20px 14px 56px}
+  .hw{padding:8px 12px;gap:6px;min-height:54px}
+  .wm{font-size:17px;gap:6px}
+  .logomark{width:26px;height:26px;border-radius:7px}
+  .logomark::before{width:9px;height:9px}
+  #acct{gap:4px}
+  #acct button{padding:5px 9px;font-size:12px}
+  #bg{width:34px;height:34px;border-radius:10px}
+  .hero>div:last-child{padding:20px 16px}
+  .hero h1{max-width:18ch;letter-spacing:-.03em}
+  .ad-big{padding:20px;min-height:132px}
+  .tk .d{min-width:72px;padding:14px}
+  .pod{gap:8px}
+  .rk{padding:12px}
+  .rk1{padding-bottom:24px}
+  .md{padding:18px}
+  .ov{padding:10px}
+  #toast{padding:10px 16px;font-size:13px}
+  .row{gap:8px}
+  .row>span:first-child{flex:1 1 auto}
+  .fc{gap:16px 18px}
+  .fc a{font-size:14px}
+  .mk{padding:12px 14px}
+  .mki{padding:0 14px;gap:6px}
+  .mki .num{font-size:17px}
+  .mki .sm{font-size:12px}
+  .dmp{padding:6px 12px 10px}
+  .dmp select{font-size:12px;min-height:30px;flex:1 1 44%}
+  .dmp button{font-size:12px;padding:5px 10px}
+  .jl{padding:10px 12px}
+  .md .row>span:first-child{white-space:normal}
+}
+@media(max-width:380px){
+  .logomark{display:none}
+  .wm{font-size:16px}
+  #acct button{padding:5px 8px;font-size:11.5px}
+  #bg{width:32px;height:32px}
+  .hero h1{letter-spacing:-.025em}
+  .pod{gap:6px}
+  .rk{padding:10px}
+  .rk .num{letter-spacing:-.03em}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -909,8 +965,8 @@ const me=()=>S.name||"Rina Wulandari";
 const cmHTML=k=>{const c=S.cm[k]||[];return`<h3>Comments (${c.length})</h3>`+c.map((x,j)=>`<div class="row" style="display:block"><b>${esc(x.by)}</b> ${x.hid?'<span class="ch">Hidden for review</span>':`<p style="margin:2px 0">${esc(x.tx)}</p>`}${x.rp.map(r=>`<div class="sm" style="margin:4px 0 4px 18px;padding-left:10px;border-left:3px solid var(--ln)"><b>${esc(r.by)}</b> ${esc(r.tx)}</div>`).join("")}${rank()>1&&!x.hid?`<button class="g" data-act="rply" data-k="${k}" data-j="${j}">Reply</button> <button class="g" data-act="rpt" data-k="${k}" data-j="${j}">Report</button>`:""}</div>`).join("")+(rank()>1?form("cm",[{n:"tx",l:"Add a comment",req:1,min:3}],"Post",v=>{(S.cm[k]=S.cm[k]||[]).push({by:me(),tx:v.tx,rp:[]});save();render()}):`<p class="sm">Verified members can comment.</p>`)};
 const back='<p><button class="g" data-act="nback">Back</button></p>';
 const newsDetail=i=>{const n=NEWS[i];if(rank()<n[2])return back+`<div class="cd pd"><h3>Locked</h3><p class="sm">${n[2]==2?"This story is for verified members.":"Register to read this story."}</p></div>`;
-return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${n[1]}</span>${lockChip(n[2])}<h1 style="font-size:34px">${esc(n[0])}</h1><p>${esc(n[3])}</p><p>${esc(SRC[i][2])}</p><p class="sm">Source: ${esc(SRC[i][0])}${SRC[i][1]?" · "+esc(SRC[i][1]):""}</p></div></article><div class="cd pd" style="margin-top:14px">${cmHTML("n"+i)}</div>`};
-const artDetail=i=>{const a=S.ar[i];return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${a.type}</span><h1 style="font-size:34px">${esc(a.title)}</h1><p class="sm">By ${esc(a.by)}</p><p>${esc(a.body)}</p></div></article><div class="cd pd" style="margin-top:14px">${cmHTML("a"+i)}</div>`};
+return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${n[1]}</span>${lockChip(n[2])}<h1>${esc(n[0])}</h1><p>${esc(n[3])}</p><p>${esc(SRC[i][2])}</p><p class="sm">Source: ${esc(SRC[i][0])}${SRC[i][1]?" · "+esc(SRC[i][1]):""}</p></div></article><div class="cd pd" style="margin-top:14px">${cmHTML("n"+i)}</div>`};
+const artDetail=i=>{const a=S.ar[i];return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${a.type}</span><h1>${esc(a.title)}</h1><p class="sm">By ${esc(a.by)}</p><p>${esc(a.body)}</p></div></article><div class="cd pd" style="margin-top:14px">${cmHTML("a"+i)}</div>`};
 const artQueue=()=>{const q=S.ar.map((a,i)=>[a,i]).filter(x=>x[0].st=="Pending");return`<h3>Article queue</h3>`+(q.length?q.map(x=>`<div class="row"><span><b>${esc(x[0].title)}</b><br><span class="sm">${esc(x[0].by)} · ${x[0].type}</span></span><span><button data-act="aapp" data-i="${x[1]}">Approve</button> <button class="g" data-act="arej" data-i="${x[1]}">Reject</button></span></div>`).join(""):`<p class="sm">No pending articles.</p>`)};
 /* phase 3b: careers and events */
 let CE={},JT="Job",JA=0;
@@ -964,7 +1020,7 @@ let AS=null;const SEEN=new Set();
 const cnt=(s,k)=>{if(k=="imp"){const q=s+location.hash;if(SEEN.has(q))return;SEEN.add(q)}S.as=S.as||{};(S.as[s]=S.as[s]||{imp:0,clk:0})[k]++;save()};
 const SEC=["Technical","Leadership","Communication","Networking","Motivation"];
 const QS=["I can plan and schedule mine production with confidence.","I read geotechnical and geological data with ease.","I use software tools well in my daily work.","I keep up with new mining technology.","I lead a team toward a clear goal.","I give others useful feedback.","I make decisions under pressure.","I delegate and follow up.","I explain technical topics simply.","I write clear reports.","I listen before I respond.","I present well to senior people.","I keep in touch with classmates and mentors.","I help others find opportunities.","I take part in IKATA events.","I build useful contacts across companies.","I know why I chose mining.","I set goals for the next year.","I keep going when work gets hard.","I look for ways to learn every month."];
-const radar=(v,p)=>{const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[110+Math.cos(a)*r*16,110+Math.sin(a)*r*16].join(",")},poly=(a,c,o)=>`<polygon points="${a.map((x,i)=>pt(i,x)).join(" ")}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2"/>`;return`<svg viewBox="-30 -12 280 232" width="300" role="img" aria-label="Capability radar">${[1,2,3,4,5].map(r=>`<polygon points="${SEC.map((_,i)=>pt(i,r)).join(" ")}" fill="none" stroke="var(--ln)"/>`).join("")}${p?poly(p,"var(--sl)",.12):""}${poly(v,"var(--mal)",.35)}${SEC.map((s,i)=>{const q=pt(i,6.4).split(",");return`<text x="${q[0]}" y="${q[1]}" font-size="10" text-anchor="middle" fill="var(--sl)">${s}</text>`}).join("")}</svg>`};
+const radar=(v,p)=>{const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[110+Math.cos(a)*r*16,110+Math.sin(a)*r*16].join(",")},poly=(a,c,o)=>`<polygon points="${a.map((x,i)=>pt(i,x)).join(" ")}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2"/>`;return`<svg viewBox="-30 -12 280 232" width="100%" style="max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="Capability radar">${[1,2,3,4,5].map(r=>`<polygon points="${SEC.map((_,i)=>pt(i,r)).join(" ")}" fill="none" stroke="var(--ln)"/>`).join("")}${p?poly(p,"var(--sl)",.12):""}${poly(v,"var(--mal)",.35)}${SEC.map((s,i)=>{const q=pt(i,6.4).split(",");return`<text x="${q[0]}" y="${q[1]}" font-size="10" text-anchor="middle" fill="var(--sl)">${s}</text>`}).join("")}</svg>`};
 const summ=v=>{const hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));return`<p>Strongest: <b>${SEC[hi]}</b> (${v[hi].toFixed(1)}). Lowest: <b>${SEC[lo]}</b> (${v[lo].toFixed(1)}).</p>`};
 const score=()=>SC.map(s=>s[0]=="Rina Wulandari"?[s[0],s[1],s[2],380+20*Object.keys(S.at).length]:s).sort((a,b)=>b[3]-a[3]);
 const attQueue=()=>{const q=evAll().filter(r=>S.reg[r[1]]&&!S.at[r[1]]);return`<h3>Attendance</h3>`+(q.length?q.map(r=>`<div class="row"><span><b>${esc(r[0][0])}</b><br><span class="sm">${esc(me())} registered</span></span><button data-act="att" data-k="${r[1]}">Mark attended (+20)</button></div>`).join(""):`<p class="sm">No registrations to mark.</p>`)};
@@ -1029,10 +1085,10 @@ const st=["Unpaid","Proof uploaded, waiting for accounting","Confirmed"][S.du];r
 board(){if(rank()<1)return lockP("Scoreboard");return`<h2>Scoreboard</h2><div style="max-width:820px"><p class="sm">Points are added after an admin marks your attendance at an event.</p>${podium()}</div>`},
 articles(){if(AV!=null)return artDetail(AV);const all=S.ar.map((a,i)=>[a,i]),pub=all.filter(x=>x[0].st=="Published"),mine=all.filter(x=>x[0].st!="Published"&&x[0].by==me());
 return`<h2>${t("articles")}</h2>${ad("small",4)}${rank()>1?`<p><button data-act="artnew">Submit an article</button></p>`:`<p class="sm">Verified members can submit articles.</p>`}<div class="cd pd">${pub.map(x=>`<div class="row"><span><b>${esc(x[0].title)}</b><br><span class="sm">${esc(x[0].by)}</span> <span class="ch">${x[0].type}</span></span><button class="g" data-act="aopen" data-i="${x[1]}">Read</button></div>`).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My submissions</h3><div class="cd pd">${mine.map(x=>`<div class="row"><b>${esc(x[0].title)}</b><span class="ch">${x[0].st}</span></div>`).join("")}</div>`:""}`},library(){const L=S.lib.map((l,i)=>[l,i]).filter(x=>x[0].st=="Published"),mine=S.lib.filter(l=>l.st!="Published"&&l.by==me());
-return`<h2>${t("library")}</h2>${rank()>1?`<p><button data-act="libnew">Upload a book or journal</button></p>`:`<p class="sm">Summaries are open to everyone. Files cannot be read online. Verified members can upload and download.</p>`}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px">${L.map(x=>{const l=x[0];return`<button class="lc" data-act="libo" data-i="${x[1]}">${cover(l,x[1])}<span style="display:block;padding:10px 12px"><b>${esc(l.title)}</b><br><span class="sm">${esc(l.auth)}</span><br><span class="ch">${l.type}</span></span></button>`}).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My uploads</h3><div class="cd pd">${mine.map(l=>`<div class="row"><b>${esc(l.title)}</b><span class="ch">${l.st}</span></div>`).join("")}</div>`:""}`},merch(){return`<h2>${t("merch")}</h2><p class="sm">${rank()>1?"Orders go to the admin as a notification. There is no payment in the app.":"Anyone can browse. Verified members can order."}</p><div class="bento">${MERCH.map((m,i)=>`<div class="cd sp4">${stripe}<div class="pd"><h3>${m.name}</h3><div class="sm">${m.sku} · ${m.price}</div><p class="sm">${m.desc}</p><select id="sz${i}" aria-label="Size for ${m.name}">${m.sizes.map(s=>`<option>${s}</option>`).join("")}</select><p><button data-act="order" data-i="${i}">Order</button></p></div></div>`).join("")}</div>${S.ord.length?`<h3 style="margin-top:18px">My orders</h3><div class="cd pd">${S.ord.map(o=>`<div class="row"><span><b>${esc(o.name)}</b> <span class="sm">${esc(o.size)}</span></span><span class="ch">Sent to admin</span></div>`).join("")}</div>`:""}`},pengurus(){return`<h2>${t("pengurus")}</h2>`+OF.map((o,k)=>`<h3 style="margin-top:20px">${o[0]}</h3><div class="bento">${o[1].map((p,i)=>{const q=p.split("|");return`<div class="rk sp4 ${k==1&&i==0?"rk1":""}"><div class="num" style="color:${k==1&&i==0?"var(--sul)":"var(--sl)"}">${i+1}</div><b>${esc(q[1])}</b><div class="sm">${esc(q[0])}</div></div>`}).join("")}</div>`).join("")},
+return`<h2>${t("library")}</h2>${rank()>1?`<p><button data-act="libnew">Upload a book or journal</button></p>`:`<p class="sm">Summaries are open to everyone. Files cannot be read online. Verified members can upload and download.</p>`}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:14px">${L.map(x=>{const l=x[0];return`<button class="lc" data-act="libo" data-i="${x[1]}">${cover(l,x[1])}<span style="display:block;padding:10px 12px"><b>${esc(l.title)}</b><br><span class="sm">${esc(l.auth)}</span><br><span class="ch">${l.type}</span></span></button>`}).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My uploads</h3><div class="cd pd">${mine.map(l=>`<div class="row"><b>${esc(l.title)}</b><span class="ch">${l.st}</span></div>`).join("")}</div>`:""}`},merch(){return`<h2>${t("merch")}</h2><p class="sm">${rank()>1?"Orders go to the admin as a notification. There is no payment in the app.":"Anyone can browse. Verified members can order."}</p><div class="bento">${MERCH.map((m,i)=>`<div class="cd sp4">${stripe}<div class="pd"><h3>${m.name}</h3><div class="sm">${m.sku} · ${m.price}</div><p class="sm">${m.desc}</p><select id="sz${i}" aria-label="Size for ${m.name}">${m.sizes.map(s=>`<option>${s}</option>`).join("")}</select><p><button data-act="order" data-i="${i}">Order</button></p></div></div>`).join("")}</div>${S.ord.length?`<h3 style="margin-top:18px">My orders</h3><div class="cd pd">${S.ord.map(o=>`<div class="row"><span><b>${esc(o.name)}</b> <span class="sm">${esc(o.size)}</span></span><span class="ch">Sent to admin</span></div>`).join("")}</div>`:""}`},pengurus(){return`<h2>${t("pengurus")}</h2>`+OF.map((o,k)=>`<h3 style="margin-top:20px">${o[0]}</h3><div class="bento">${o[1].map((p,i)=>{const q=p.split("|");return`<div class="rk sp4 ${k==1&&i==0?"rk1":""}"><div class="num" style="color:${k==1&&i==0?"var(--sul)":"var(--sl)"}">${i+1}</div><b>${esc(q[1])}</b><div class="sm">${esc(q[0])}</div></div>`}).join("")}</div>`).join("")},
 members(){if(rank()<2)return`<h2>${t("mdata")}</h2><div class="cd pd"><h3>${t("lock")}</h3><p class="sm">Log in as a verified member to see the directory.</p><button data-act="login">${t("login")}</button></div>`;
 const L=MB.filter(m=>(!MQ.q||m.name.toLowerCase().includes(MQ.q.toLowerCase()))&&(!MQ.yr||m.yr==MQ.yr)&&(!MQ.city||m.city==MQ.city)),pg=Math.min(MQ.p,Math.max(0,Math.ceil(L.length/12)-1)),yrs=[...new Set(MB.map(m=>m.yr))].sort();
-return`<h2>${t("mdata")}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px"><input id="mq" placeholder="Search by name" value="${esc(MQ.q)}" aria-label="Search by name"><select id="my" aria-label="Class year"><option value="">All years</option>${yrs.map(y=>`<option ${MQ.yr==y?"selected":""}>${y}</option>`).join("")}</select><select id="mc" aria-label="City"><option value="">All cities</option>${CT.map(c=>`<option ${MQ.city==c[0]?"selected":""}>${c[0]}</option>`).join("")}</select></div><p class="sm">${L.length} members. Tap a card to flip it.</p><div class="bento">${L.slice(pg*12,pg*12+12).map(m=>`<div class="sp4">${flipCard(m)}</div>`).join("")}</div><p>${pg>0?`<button class="g" data-act="mpg" data-d="-1">Previous</button> `:""}${(pg+1)*12<L.length?`<button class="g" data-act="mpg" data-d="1">Next</button>`:""}</p>`},business(){const L=S.bz.filter(b=>b.st=="Published"),mine=S.bz.filter(b=>b.st!="Published"&&b.by==me());return`<h2>${t("business")}</h2>${rank()>1?`<p><button data-act="bznew">Add my business</button></p>`:`<p class="sm">Verified members can add a business.</p>`}<div class="bento">${L.map(b=>`<div class="cd sp4">${stripe}<div class="pd"><span class="ch">${esc(b.cat)}</span><h3>${esc(b.title)}</h3><p class="sm">${esc(b.desc)}</p><div class="sm">${esc(b.city)} · Owner ${esc(b.owner)}<br>${esc(b.web)}</div></div></div>`).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My submissions</h3><div class="cd pd">${mine.map(b=>`<div class="row"><b>${esc(b.title)}</b><span class="ch">${b.st}</span></div>`).join("")}</div>`:""}`},
+return`<h2>${t("mdata")}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-bottom:14px"><input id="mq" placeholder="Search by name" value="${esc(MQ.q)}" aria-label="Search by name"><select id="my" aria-label="Class year"><option value="">All years</option>${yrs.map(y=>`<option ${MQ.yr==y?"selected":""}>${y}</option>`).join("")}</select><select id="mc" aria-label="City"><option value="">All cities</option>${CT.map(c=>`<option ${MQ.city==c[0]?"selected":""}>${c[0]}</option>`).join("")}</select></div><p class="sm">${L.length} members. Tap a card to flip it.</p><div class="bento">${L.slice(pg*12,pg*12+12).map(m=>`<div class="sp4">${flipCard(m)}</div>`).join("")}</div><p>${pg>0?`<button class="g" data-act="mpg" data-d="-1">Previous</button> `:""}${(pg+1)*12<L.length?`<button class="g" data-act="mpg" data-d="1">Next</button>`:""}</p>`},business(){const L=S.bz.filter(b=>b.st=="Published"),mine=S.bz.filter(b=>b.st!="Published"&&b.by==me());return`<h2>${t("business")}</h2>${rank()>1?`<p><button data-act="bznew">Add my business</button></p>`:`<p class="sm">Verified members can add a business.</p>`}<div class="bento">${L.map(b=>`<div class="cd sp4">${stripe}<div class="pd"><span class="ch">${esc(b.cat)}</span><h3>${esc(b.title)}</h3><p class="sm">${esc(b.desc)}</p><div class="sm">${esc(b.city)} · Owner ${esc(b.owner)}<br>${esc(b.web)}</div></div></div>`).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My submissions</h3><div class="cd pd">${mine.map(b=>`<div class="row"><b>${esc(b.title)}</b><span class="ch">${b.st}</span></div>`).join("")}</div>`:""}`},
 account(){if(!S.st)return`<h2>${t("account")}</h2><div class="cd pd"><p>Create an account to follow the verification steps.</p><button data-act="regwiz">${t("reg")}</button></div>`;
 const S4=[["Registered","Account created"],["Email verified","Link in the inbox confirmed"],["Admin review","Name and NIM checked against UPN data"],["Verified","Full member access"]],dn=[S.st>=1,S.st>=2,S.st>=3,S.st>=3],cur=dn.indexOf(false);
 return`<h2>${t("account")}</h2>${S.rej?`<div class="cd pd" style="border-color:var(--dg);margin-bottom:14px"><b class="dn">Not approved</b><p>${esc(S.rej)}</p><button data-act="resubmit">Resubmit for review</button></div>`:""}<div class="bento">${S4.map((s,i)=>`<div class="rk sp3"><div class="num" style="color:${dn[i]?"var(--mal)":i==cur?"var(--sul)":"var(--sl)"}">${i+1}</div><b>${s[0]}</b><div class="sm">${s[1]}</div><p><span class="ch">${dn[i]?"Done":i==cur?(S.rej&&i==2?"Rejected":"Current"):"Waiting"}</span></p></div>`).join("")}</div><p><button class="g" data-act="out">${t("logout")}</button></p>`},
