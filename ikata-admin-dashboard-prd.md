@@ -1,4 +1,4 @@
-# IKATA Admin Dashboard – Product Requirements Document (v0.2 Draft)
+# IKATA Admin Dashboard – Product Requirements Document (v0.4 Draft)
 
 **Project:** Pengembangan Sistem Informasi IKATA UPN Yogyakarta v2.0.0 – Admin Dashboard
 **Author:** Galang Harindito · **Status:** Draft for review · **Companion to:** IKATA 2.0 Member Web App PRD v0.2.1
@@ -224,7 +224,7 @@ Rules: deny by default; permissions are checked on the server for every request;
 - **Auditability:** immutable audit log (who, role, action, target, before/after, IP, time). Viewable and filterable by the Super Admin; no one can edit or delete entries.
 - **Performance:** list pages respond in under 2 seconds with 10,000 members and 5,000 content items; server-side pagination only.
 - **Reliability:** daily database backup; restore tested before launch.
-- **Usability:** responsive down to tablet width (phone is nice to have), bilingual UI (Bahasa Indonesia and English), keyboard friendly, clear empty and error states.
+- **Usability:** responsive from desktop down to phone width (the sidebar collapses to a scrollable top bar), bilingual UI (Bahasa Indonesia and English), keyboard friendly, clear empty and error states. Dialogs trap focus, close on Escape and return focus to the trigger; status and error messages are announced to assistive technology.
 - **Notifications:** transactional emails for admin invitation, password reset, member approved or rejected, article approved, rejected, removed, or edited and awaiting author re-approval.
 
 ## 7. Integration with the Member Web App
@@ -315,13 +315,13 @@ TypeScript end to end: a NestJS API and a React front end with Mantine, matching
 | Audit log | Append-only PostgreSQL table; the app database user has no update or delete rights | Entries cannot be edited or removed |
 | Delivery | Docker, GitHub Actions CI/CD | Repeatable deploys and a tested restore of backups |
 
-## 14. Prototype Scope and Updates (v0.2)
+## 14. Prototype Scope and Updates (v0.4)
 
 The clickable admin prototype now covers every module below, so Phase 2 and Phase 3 items in section 10 (events, careers, dues, businesses, library, merchandise, ads) are shown in it as working screens on dummy data. All of them follow the common list, edit, approve or remove, audit pattern from section 4.3.
 
 | Sidebar item | What admins do | Permission |
 | --- | --- | --- |
-| Overview | See stats only: waiting members, longest wait, waiting articles and listings, live news, active admins, new orders | Everyone |
+| Overview | Read-only dashboard: key totals and waiting queues, member growth by month, member status and city mix, approval queue, news topics and most-read story, article category interest, top job applicants, event registration vs attendance, dues collection, merchandise demand | Everyone, each card filtered by permission |
 | Members | Verify, reject, archive, restore, view detail | members.view, members.detail, members.verify, members.archive |
 | News | Create, edit, publish, unpublish, remove | news.manage |
 | Articles | Approve, reject, edit (author re-approves), remove | articles.approve, articles.edit, articles.remove |
@@ -335,27 +335,42 @@ The clickable admin prototype now covers every module below, so Phase 2 and Phas
 | Library | Moderate member uploads | lib.manage |
 | Ad campaigns | Slot (big, medium, small), audience, dates | ads.manage |
 | Dues | Confirm or reject proof of payment | dues.manage |
-| Admins and roles | Invite admins, custom roles, assign roles per person | admins.manage |
+| Admins and roles | Invite admins, custom roles, assign roles per person | admins.manage (Super Admin only) |
 | Audit log | Read-only history of admin actions | audit.view |
 
 **Navigation rules**
 
-- Every module is one item in a left sidebar; opening it shows its screen in the main area. Navigation is never done through cards on the overview.
-- An item is hidden when the signed-in admin has none of its permissions.
-- Overview contains statistics only.
+- Every module is one item in a left sidebar, identified by its label and icon; opening it shows its screen in the main area. Navigation is never done through cards on the overview.
+- The sidebar can be collapsed to an icon rail with tooltips (desktop) or hidden behind the header toggle (phone). The chosen state is remembered between visits.
+- An item is hidden when the signed-in admin has none of its permissions. Admins and roles is visible only to the Super Admin (ADM-7).
+- Overview is visible to every signed-in admin, but each statistic and chart is shown only when the admin can open the module it belongs to.
+- Overview contains read-only statistics and charts only; it has no edit or approval controls.
 
 **Custom roles**
 
 - Role names and their permissions are fully custom: the Super Admin creates, renames, edits and deletes roles, and picks any mix of permissions.
 - Each admin can hold any combination of roles, so the Super Admin can grant every person different access.
 - A role that is still assigned cannot be deleted; renaming a role keeps its assignments; the Super Admin role is fixed and cannot be edited or removed.
+- Manage admins is reserved for the Super Admin and is not offered when composing custom roles. The Super Admin cannot change their own roles (ADM-8).
 - Permission changes apply on the admin's next action.
 
-**Not yet in the prototype:** member card print marking, self-assessment question editor, market price ticker source, comment moderation queue, About and home editor, and updating a member's score from event attendance.
+**Prototype behaviour notes (v0.4)**
+
+- Any admin who can open Articles can read an article read-only, so an approver without Edit article can read before deciding. Admin-authored drafts can be published from the list.
+- Archived members restore to the status they held before archiving (Verified or Pending), matching MEM-11.
+- Dues invoices move Awaiting payment → Proof uploaded → Confirmed or Rejected; the prototype simulates the member uploading proof.
+- Removed news, articles, events, community listings and merchandise stay in their list behind a status filter and can be restored by the Super Admin.
+- Members, news and articles have search and status filters; reason dialogs reject empty input; duplicate checks cover both NIM and email.
+- The sidebar shows an icon for every module and can be collapsed to a 64 px rail or hidden on phone. Icon-only items keep accessible names and tooltips, and the collapsed state is remembered.
+- Overview charts are computed from the demo records when the page renders: registrations by month, status and city; approval queues; news views by topic and most-read story; article reads by category; applications per job applicant; event registrations vs attendance; 2026 dues by status; and ordered merchandise units.
+- News and article views/likes, job applications, historical event attendance, dues invoices and merchandise orders are simulated demo data. Production would source them from site analytics and the application database.
+- Every chart has a text alternative: visible labels and values (the member-growth chart labels each monthly point), an accessible summary, and legends that state counts.
+
+**Not yet in the prototype:** member card print marking, self-assessment question editor, market price ticker source, comment moderation queue, About and home editor, updating a member's score from event attendance, numbered pagination, the rich-text editor with image upload, scheduled publishing, admin list search/status filters, the admin profile page (ADM-8), and analytics date-range filters or chart export.
 
 ## 15. Prototype Link and Change Log
 
-**Clickable prototype (dummy data, saved in the browser):** https://claude.ai/artifact/5NGriCbWd3Vz1i81g6KV8v
+**Clickable prototype (dummy data, saved in the browser):** open `ikata-admin-prototype.html` from this repository. Use **Reset demo** in the header to restore the seeded data.
 
 Demo accounts: superadmin@ikata.example / Admin123!, content@ikata.example / Content123!, membership@ikata.example / Member123!. Two-factor demo code: 123456. Sign in as each account to see how the sidebar changes with permissions.
 
@@ -364,5 +379,7 @@ Demo accounts: superadmin@ikata.example / Admin123!, content@ikata.example / Con
 | v0.1 | First draft: authentication and admin management (A), member management (B), news and article management (C) |
 | v0.1, decisions | Dummy Super Admin; two-factor for all admins; SLA of 3 working days with a reminder at 2; author re-approves admin edits (7-day timeout); archived members' content stays visible as Former member; no Korwil region scoping; no retention period yet; NestJS backend with React and Mantine |
 | v0.2 | Sidebar navigation for every module; Overview shows stats only; fully custom roles and permissions assigned per person; added modules to the prototype: events with attendance, merchandise, jobs with applications, final projects, scholarships, businesses, library, ad campaigns, dues, leadership structure |
+| v0.3 | Prototype hardening: restore-to-previous-state, NIM and email duplicate warnings, read-only article view for approvers, admin article drafts, Super-Admin-only admin and role actions, news and merchandise removal/restore, dues invoice lifecycle, search and status filters for members, news and articles, accessible dialogs (focus trap, Escape, backdrop close, focus return), mobile navigation, phone-width layout, status colours, empty states, stricter reason validation; sidebar icons and a collapsible/hideable sidebar with remembered state; PRD usability and prototype notes updated |
+| v0.4 | Overview rebuilt as a read-only analytics dashboard: eight permission-aware KPIs and ten charts (member growth, status, cities, approval queue, news topics and most-read story, article category interest, top job applicants, event registered vs attended, 2026 dues collection, merchandise demand); demo data expanded to 20 members, more news/articles/jobs/events/orders/dues, and simulated views/likes; uniform equal-height card grid with labelled values; inline favicon; PRD version, overview rules and prototype notes updated |
 
-**Still to add in the prototype and spec:** member card print marking, self-assessment question editor, market price ticker source, comment moderation queue, About and home editor, and event scoring that updates member scores.
+**Still to add in the prototype:** member card print marking, self-assessment question editor, market price ticker source, comment moderation queue, About and home editor, event scoring that updates member scores, numbered pagination, the rich-text editor with image upload, scheduled publishing, admin list search/status filters, the admin profile page, and analytics date-range filters or chart export.
