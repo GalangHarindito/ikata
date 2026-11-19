@@ -173,7 +173,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
 }
 
 /* ---------- layout ---------- */
-main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 72px}
+main{flex:1 0 auto;width:100%;max-width:1280px;margin:0 auto;padding:28px 18px 72px}
 #ft{margin-top:auto}
 .bento{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);align-items:start}
 .bento>*{grid-column:span 12}
@@ -187,7 +187,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   font-size:12.5px;
   border-bottom:1px solid rgba(255,255,255,.07);
 }
-.dmb{max-width:1160px;margin:0 auto;padding:7px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dmb{max-width:1280px;margin:0 auto;padding:7px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .dmb>span{opacity:.75}
 #demo button{
   background:rgba(255,255,255,.09);
@@ -219,7 +219,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   backdrop-filter:blur(16px) saturate(160%);
   border-bottom:1px solid color-mix(in srgb,var(--ln) 80%,transparent);
 }
-.hw{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:62px}
+.hw{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:62px}
 .wm{
   font:800 22px var(--font-display);
   letter-spacing:-.03em;
@@ -319,7 +319,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 
 /* ---------- footer ---------- */
 #ft{border-top:1px solid var(--ln);background:color-mix(in srgb,var(--cd) 62%,transparent)}
-.fw{max-width:1160px;margin:0 auto;padding:38px 18px 30px;display:grid;gap:26px}
+.fw{max-width:1280px;margin:0 auto;padding:38px 18px 30px;display:grid;gap:26px}
 .fq{font-family:var(--font-display);font-weight:800;font-size:clamp(20px,2.2vw + 15px,24px);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
 .fc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px}
 .fc div{display:flex;flex-direction:column;gap:4px}
@@ -334,7 +334,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   transition:color .15s,border-color .15s;
 }
 .fc a:hover{color:var(--mal);border-color:var(--mal)}
-#ft .fl{max-width:1160px;margin:0 auto;padding:14px 18px 18px;font-size:12.5px;color:var(--sl);border-top:1px solid var(--ln-soft)}
+#ft .fl{max-width:1280px;margin:0 auto;padding:14px 18px 18px;font-size:12.5px;color:var(--sl);border-top:1px solid var(--ln-soft)}
 
 /* ---------- hero & cards ---------- */
 .st{height:5px;background:linear-gradient(90deg,var(--ink) 0 26%,var(--mal) 26% 52%,var(--sul) 52% 74%,var(--sl) 74%)}
@@ -856,6 +856,9 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   .sp3,.sp4{grid-column:span 6}
 }
 @media(min-width:900px){
+  .fw{grid-template-columns:1.1fr 2fr;gap:36px}
+}
+@media(min-width:1100px){
   #bg,.mx{display:none}
   .hw{flex-wrap:nowrap}
   .wm{margin-right:0;flex-shrink:0}
@@ -894,16 +897,21 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   }
   .dd:hover .ddm,.dd:focus-within .ddm{display:block}
   .ddm .nv{white-space:nowrap;border-radius:10px}
-  .fw{grid-template-columns:1.1fr 2fr;gap:36px}
 }
-@media(min-width:900px) and (max-width:1120px){
-  .hw{gap:6px;padding:10px 14px}
-  .nv{padding:6px 7px;font-size:13px}
+@media(min-width:1100px) and (max-width:1189px){
+  #gsb{padding:0;width:36px;justify-content:center}
+  #gsb .gsl,#gsb .gsk{display:none}
+}
+@media(min-width:1100px) and (max-width:1279px){
+  .hw{gap:8px;padding:10px 16px}
+  .wm{font-size:20px;gap:8px}
+  .logomark{width:28px;height:28px}
   #acct{gap:4px}
-}
-@media(min-width:900px) and (max-width:980px){
-  #um{padding:3px 4px 3px 3px !important}
-  #acct .ch{display:none}
+  #acct button{padding:4px 9px;font-size:12.5px;min-height:30px}
+  #acct .lb{padding:4px 7px}
+  #nav{gap:1px;margin-left:6px}
+  .nv{padding:6px 7px;font-size:13px}
+  .uscor{padding:4px 6px}
 }
 @media(min-width:900px){
   .hh{grid-template-columns:1.15fr 1fr}
