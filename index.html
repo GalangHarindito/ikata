@@ -652,31 +652,105 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 .mki .up,.mki .dn{font-size:12.5px}
 @keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
-/* ---------- careers ---------- */
-.jl{
+/* ---------- careers: listing cards ---------- */
+.jcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.jbcard{
   display:flex;
-  gap:12px;
-  align-items:center;
+  flex-direction:column;
+  gap:10px;
   width:100%;
-  margin-bottom:10px;
-  background:var(--cd);
+  height:100%;
+  padding:15px 16px;
+  text-align:left;
   color:var(--ink);
+  font-weight:400;
+  background:var(--cd);
   border:1px solid var(--ln);
   border-radius:var(--r-md);
-  padding:12px 14px;
-  cursor:pointer;
-  font-weight:400;
-  text-align:left;
   box-shadow:var(--sh-1);
-  transition:border-color .2s,box-shadow .2s,transform .2s;
+  cursor:pointer;
+  transition:transform .18s var(--ease),box-shadow .2s var(--ease),border-color .2s;
 }
-.jl:hover{border-color:color-mix(in srgb,var(--mal) 55%,var(--ln));transform:translateY(-1px);filter:none}
-.jl.on{
-  border-color:var(--mal);
-  background:linear-gradient(90deg,var(--mal-soft),var(--cd) 60%);
-  box-shadow:inset 4px 0 0 var(--mal),var(--sh-2);
+.jbcard:hover{border-color:color-mix(in srgb,var(--mal) 55%,var(--ln));transform:translateY(-2px);box-shadow:var(--sh-2);filter:none}
+.jb-top{display:flex;gap:11px;align-items:center;min-width:0}
+.jb-top .av{margin:0}
+.jb-tt{display:flex;flex-direction:column;min-width:0;line-height:1.32}
+.jb-tt b{font-family:var(--font-display);font-size:16.5px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.jb-tt .sm{display:block}
+.jbdesc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
+.jb-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
+.jb-more{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mal);white-space:nowrap}
+.jbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.jbar input{flex:1 1 220px;max-width:380px}
+.jmeta{margin:0 0 10px !important}
+
+/* ---------- header & global search ---------- */
+#gsb{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  min-height:36px;
+  padding:0 12px;
+  flex:none;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--sl);
 }
-@media(min-width:900px){#jd{position:sticky;top:88px}}
+#gsb svg{width:15px;height:15px;flex:none}
+#gsb kbd{
+  font:600 11px var(--font-body);
+  padding:1px 6px;
+  border-radius:6px;
+  border:1px solid var(--ln);
+  background:var(--cd-2);
+  color:var(--sl);
+}
+#gsb:hover{color:var(--ink);border-color:color-mix(in srgb,var(--sl) 50%,var(--ln));background:var(--cd-2);filter:none}
+.gsbox{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:12px;
+  padding:2px 12px;
+  border:1px solid var(--ln);
+  border-radius:12px;
+  background:var(--cd);
+}
+.gsbox:focus-within{border-color:var(--mal);box-shadow:0 0 0 3px color-mix(in srgb,var(--mal) 18%,transparent)}
+.gsbox svg{width:17px;height:17px;color:var(--sl);flex:none}
+.gsbox input{border:0;box-shadow:none;background:none;padding:9px 0;min-width:0}
+.gsbox input:focus{box-shadow:none;border:0}
+.gsbox kbd{
+  flex:none;
+  font:600 10.5px var(--font-body);
+  padding:1px 6px;
+  border-radius:6px;
+  border:1px solid var(--ln);
+  background:var(--cd-2);
+  color:var(--sl);
+}
+.gsr{margin-top:4px;max-height:min(54dvh,440px);overflow:auto;overscroll-behavior:contain}
+.gsr h3{
+  font:700 11px var(--font-body);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sl);
+  margin:16px 0 4px;
+}
+.gsr-i{display:block;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);line-height:1.35}
+.gsr-i:hover,.gsr-i:focus-visible{background:var(--mal-soft);color:var(--ink)}
+.gsr-i b{display:block;font-size:14.5px}
+.gsr-i .sm{display:block;margin-top:1px}
+.gs-empty{padding:18px 4px;margin:0;color:var(--sl);font-size:13.5px;text-align:center}
+@media(max-width:899px){
+  #gsb{padding:0;width:38px;height:38px;min-height:38px;justify-content:center}
+  #gsb .gsl,#gsb .gsk{display:none}
+}
+@media(max-width:480px){
+  #gsb{width:34px;height:34px;min-height:34px;border-radius:10px}
+}
 
 /* ---------- library ---------- */
 .lc{
@@ -751,7 +825,7 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 @media(min-width:640px){
   .fc{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:340px){
+@media(max-width:599px){
   #acct .ch{display:none}
 }
 @media(max-width:639px){
@@ -840,8 +914,8 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
   .sp6{grid-column:span 6}
   .sp7{grid-column:span 7}
   .sp8{grid-column:span 8}
-  .bento>.cd.sp7:not(#jd){align-self:stretch;display:flex;flex-direction:column;position:relative;isolation:isolate}
-  .bento>.cd.sp7:not(#jd)::after{
+  .bento>.cd.sp7:not([data-jd]){align-self:stretch;display:flex;flex-direction:column;position:relative;isolation:isolate}
+  .bento>.cd.sp7:not([data-jd])::after{
     content:"";
     position:absolute;
     right:-120px;bottom:-160px;
@@ -851,10 +925,10 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
     opacity:.9;
     pointer-events:none;
   }
-  .bento>.cd.sp7:not(#jd)>.pd{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
-  .bento>.cd.sp7:not(#jd)>.pd>.ch{align-self:flex-start}
-  .bento>.cd.sp7:not(#jd)>.pd>button{align-self:flex-start}
-  .bento>.cd.sp7:not(#jd) h2{font-size:clamp(24px,2vw + 18px,34px);max-width:18ch}
+  .bento>.cd.sp7:not([data-jd])>.pd{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+  .bento>.cd.sp7:not([data-jd])>.pd>.ch{align-self:flex-start}
+  .bento>.cd.sp7:not([data-jd])>.pd>button{align-self:flex-start}
+  .bento>.cd.sp7:not([data-jd]) h2{font-size:clamp(24px,2vw + 18px,34px);max-width:18ch}
   #app{padding-top:4px}
 }
 @media(pointer:coarse){
@@ -930,14 +1004,15 @@ main{flex:1 0 auto;width:100%;max-width:1160px;margin:0 auto;padding:28px 18px 7
 
 </style></head><body>
 <div id="demo"></div>
-<header id="hd"><div class="hw"><a class="wm" href="#home"><span class="logomark" aria-hidden="true"></span><span>IKATA <em>2.0</em></span></a><div id="acct"></div><button id="bg" class="g" data-act="burger" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"></nav></div></header>
+<header id="hd"><div class="hw"><a class="wm" href="#home"><span class="logomark" aria-hidden="true"></span><span>IKATA <em>2.0</em></span></a><div id="acct"></div><button id="gsb" class="g" data-act="gsearch" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="gsl">Search</span><kbd class="gsk" aria-hidden="true">/</kbd></button><button id="bg" class="g" data-act="burger" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"></nav></div></header>
 <main id="app"></main>
 <footer id="ft"></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const KEY="ikata.v2",D={role:"guest",lang:"en",theme:"system",ads:true,reg:{},st:0,rej:"",name:"",inbox:[],notes:[],cm:{n0:[{by:"Bagas Prakoso",tx:"Useful summary, thanks.",rp:[]}]},ar:[{title:"Slope stability monitoring with low-cost sensors",type:"Scientific",by:"Dewi Lestari",st:"Published",body:"We compare three low-cost sensor kits for monitoring pit wall movement. Field results from two Kalimantan sites show that cheap sensors can flag early displacement when calibrated weekly."},{title:"From pit to boardroom: a mine planner’s career",type:"Non-scientific",by:"Yusuf Maulana",st:"Published",body:"Fifteen years after graduation, a planner reflects on the skills that mattered most: scheduling under uncertainty, honest reporting and learning the finance language."},{title:"Dust control on haul roads: field notes",type:"Scientific",by:"Hana Putri",st:"Pending",body:"Notes from a six-month trial of water and binder treatments on haul roads, with cost per kilometre and effect on visibility."}],evx:[],apps:[],cv:0,cr:{},ord:[],lq:{},du:0,nim:"12/345678/TK/12345",cp:0,cpo:"",att:[{d:"2026-05-14",v:[3.5,3,3.8,4.2,3.6]}],at:{},as:{},pf:{name:"Rina Wulandari",yr:"2012",phone:"",email:"rina@example.com",home:"",office:"Jakarta",end:"2016-08-01",li:"linkedin.com/in/rina-wulandari"},bz:[{title:"Borneo Geo Survey",cat:"Services",desc:"Topographic and drone surveys for mine sites.",city:"Balikpapan",owner:"Bagas Prakoso",by:"Bagas Prakoso",web:"borneogeo.example",st:"Published"},{title:"Kopi Tambang",cat:"Food and drink",desc:"Roasted coffee blends named after pits and seams.",city:"Yogyakarta",owner:"Dewi Lestari",by:"Dewi Lestari",web:"@kopitambang",st:"Published"},{title:"MineSafe Training",cat:"Education",desc:"Safety induction and supervisor courses for contractors.",city:"Samarinda",owner:"Andi Saputra",by:"Andi Saputra",web:"minesafe.example",st:"Published"},{title:"Batu Mulia Studio",cat:"Retail",desc:"Polished stones and mineral specimens for collectors.",city:"Jakarta",owner:"Hana Putri",by:"Hana Putri",web:"@batumulia",st:"Pending"}],lib:[{title:"Open-Pit Slope Design",auth:"J. Read, P. Stacey",type:"Book",sum:"A practical guide to slope design criteria, data collection and risk assessment for open pits.",pol:"Verified members",by:"Dewi Lestari",st:"Published"},{title:"Haul Road Dust Control: A Field Study",auth:"H. Putri",type:"Journal",sum:"Six months of trials with water and binder treatments, with cost per kilometre.",pol:"On request",by:"Hana Putri",st:"Published"},{title:"Coal Seam Correlation Methods",auth:"A. Saputra",type:"Journal",sum:"Compares marker-bed and geophysical log methods across three Kalimantan basins.",pol:"Verified members",by:"Andi Saputra",st:"Published"},{title:"Short-Term Mine Scheduling Notes",auth:"R. Wulandari",type:"Book",sum:"Lecture notes on weekly scheduling, fleet matching and reconciliation.",pol:"On request",by:"Rina Wulandari",st:"Pending"}],jb:[{kind:"Job",title:"Mine Planning Engineer",org:"PT Borneo Coal",apply:1,vis:0,st:"Published",desc:"Short and quarterly planning for an open-pit coal site."},{kind:"Job",title:"Geotechnical Engineer",org:"PT Nusa Nickel",apply:0,vis:1,st:"Published",desc:"Apply through the company website."},{kind:"Final project",title:"Slope stability thesis topic",org:"PT Kaltim Prima",apply:1,vis:2,st:"Published",desc:"Open to students; field data provided."},{kind:"Scholarship",title:"Master’s scholarship, Australia",org:"Awards Fund",apply:0,vis:0,st:"Published",desc:"Details and deadline are on the funder site."}]};
+const KEY="ikata.v2",D={role:"guest",lang:"en",theme:"system",ads:true,reg:{},st:0,rej:"",name:"",inbox:[],notes:[],cm:{n0:[{by:"Bagas Prakoso",tx:"Useful summary, thanks.",rp:[]}]},ar:[{title:"Slope stability monitoring with low-cost sensors",type:"Scientific",by:"Dewi Lestari",st:"Published",body:"We compare three low-cost sensor kits for monitoring pit wall movement. Field results from two Kalimantan sites show that cheap sensors can flag early displacement when calibrated weekly."},{title:"From pit to boardroom: a mine planner’s career",type:"Non-scientific",by:"Yusuf Maulana",st:"Published",body:"Fifteen years after graduation, a planner reflects on the skills that mattered most: scheduling under uncertainty, honest reporting and learning the finance language."},{title:"Dust control on haul roads: field notes",type:"Scientific",by:"Hana Putri",st:"Pending",body:"Notes from a six-month trial of water and binder treatments on haul roads, with cost per kilometre and effect on visibility."}],evx:[],apps:[],cv:0,cr:{},ord:[],lq:{},du:0,nim:"12/345678/TK/12345",cp:0,cpo:"",att:[{d:"2026-05-14",v:[3.5,3,3.8,4.2,3.6]}],at:{},as:{},pf:{name:"Rina Wulandari",yr:"2012",phone:"",email:"rina@example.com",home:"",office:"Jakarta",end:"2016-08-01",li:"linkedin.com/in/rina-wulandari"},bz:[{title:"Borneo Geo Survey",cat:"Services",desc:"Topographic and drone surveys for mine sites.",city:"Balikpapan",owner:"Bagas Prakoso",by:"Bagas Prakoso",web:"borneogeo.example",st:"Published"},{title:"Kopi Tambang",cat:"Food and drink",desc:"Roasted coffee blends named after pits and seams.",city:"Yogyakarta",owner:"Dewi Lestari",by:"Dewi Lestari",web:"@kopitambang",st:"Published"},{title:"MineSafe Training",cat:"Education",desc:"Safety induction and supervisor courses for contractors.",city:"Samarinda",owner:"Andi Saputra",by:"Andi Saputra",web:"minesafe.example",st:"Published"},{title:"Batu Mulia Studio",cat:"Retail",desc:"Polished stones and mineral specimens for collectors.",city:"Jakarta",owner:"Hana Putri",by:"Hana Putri",web:"@batumulia",st:"Pending"}],lib:[{title:"Open-Pit Slope Design",auth:"J. Read, P. Stacey",type:"Book",sum:"A practical guide to slope design criteria, data collection and risk assessment for open pits.",pol:"Verified members",by:"Dewi Lestari",st:"Published"},{title:"Haul Road Dust Control: A Field Study",auth:"H. Putri",type:"Journal",sum:"Six months of trials with water and binder treatments, with cost per kilometre.",pol:"On request",by:"Hana Putri",st:"Published"},{title:"Coal Seam Correlation Methods",auth:"A. Saputra",type:"Journal",sum:"Compares marker-bed and geophysical log methods across three Kalimantan basins.",pol:"Verified members",by:"Andi Saputra",st:"Published"},{title:"Short-Term Mine Scheduling Notes",auth:"R. Wulandari",type:"Book",sum:"Lecture notes on weekly scheduling, fleet matching and reconciliation.",pol:"On request",by:"Rina Wulandari",st:"Pending"}],jb:[{kind:"Job",title:"Mine Planning Engineer",org:"PT Borneo Coal",apply:1,vis:0,st:"Published",desc:"Short and quarterly planning for an open-pit coal site."},{kind:"Job",title:"Geotechnical Engineer",org:"PT Nusa Nickel",apply:0,vis:1,st:"Published",desc:"Apply through the company website."},{kind:"Final project",title:"Slope stability thesis topic",org:"PT Kaltim Prima",apply:1,vis:2,st:"Published",desc:"Open to students; field data provided."},{kind:"Scholarship",title:"Master’s scholarship, Australia",org:"Awards Fund",apply:0,vis:0,st:"Published",desc:"Details and deadline are on the funder site."},{kind:"Job",title:"Mine Surveyor",org:"PT Berau Coal",apply:0,vis:0,st:"Published",desc:"Monthly pit surveys and volume reconciliation using drone and GNSS data."},{kind:"Job",title:"Geology and Grade Control Engineer",org:"PT Kaltim Prima Coal",apply:1,vis:1,st:"Published",desc:"Grade control, coal quality blending and short-term geological models for an open-pit operation."},{kind:"Job",title:"Mine Safety Superintendent",org:"PT Adaro Indonesia",apply:0,vis:0,st:"Published",desc:"Lead the site safety programme, incident investigations and contractor inductions."},{kind:"Scholarship",title:"PhD scholarship in mining geotechnics",org:"Monash University",apply:0,vis:0,st:"Published",desc:"Fully funded PhD on slope stability monitoring. Applications close in March."},{kind:"Scholarship",title:"Undergraduate scholarship, PT Freeport Indonesia",org:"PT Freeport Indonesia",apply:0,vis:1,st:"Published",desc:"Tuition and living allowance for students in their final two years of study."},{kind:"Scholarship",title:"AusIMM short course grant",org:"AusIMM",apply:0,vis:2,st:"Published",desc:"Grants for verified alumni to attend short courses on mine planning and ESG reporting."}]};
 let S=(()=>{try{return{...JSON.parse(JSON.stringify(D)),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return JSON.parse(JSON.stringify(D))}})();
+if(Array.isArray(S.jb))D.jb.forEach(j=>{if(!S.jb.some(x=>x.title==j.title))S.jb.push({...j})});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const set=o=>{Object.assign(S,o);save();render()};
 const RK={guest:0,unverified:1,verified:2},rank=()=>RK[S.role];
@@ -988,7 +1063,7 @@ return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${n[1
 const artDetail=i=>{const a=S.ar[i];return back+`<article class="cd">${stripe}<div class="pd"><span class="ch">${a.type}</span><h1>${esc(a.title)}</h1><p class="sm">By ${esc(a.by)}</p><p>${esc(a.body)}</p></div></article><div class="cd pd" style="margin-top:14px">${cmHTML("a"+i)}</div>`};
 const artQueue=()=>{const q=S.ar.map((a,i)=>[a,i]).filter(x=>x[0].st=="Pending");return`<h3>Article queue</h3>`+(q.length?q.map(x=>`<div class="row"><span><b>${esc(x[0].title)}</b><br><span class="sm">${esc(x[0].by)} · ${x[0].type}</span></span><span><button data-act="aapp" data-i="${x[1]}">Approve</button> <button class="g" data-act="arej" data-i="${x[1]}">Reject</button></span></div>`).join(""):`<p class="sm">No pending articles.</p>`)};
 /* phase 3b: careers and events */
-let CE={},JT="Job",JA=0,BT="me",HT="current";
+let CE={},JA=0,BT="me",HT="current";
 const evAll=()=>EV.map((e,i)=>[e,String(i)]).concat(S.evx.map((x,i)=>[[x.title,x.date,x.place,x.aud],"x"+i,x]).filter(r=>r[2].st=="Published"));
 const today0=()=>new Date().toISOString().slice(0,10);
 function ceGo(n){$(".ov")?.remove();
@@ -1078,12 +1153,42 @@ const langSw=c=>`<div class="${c}" role="group" aria-label="Language">${["en","i
 const footHTML=()=>{const L=(r,l)=>`<a href="#${r}">${l}</a>`,id=S.lang=="id";return`<div class="fw"><div><b class="fq">IKATA 2.0</b><p class="sm">Alumni of Mining Engineering, UPN Veteran Yogyakarta.</p><p class="sm">Demo data. No real members or payments.</p></div><nav class="fc" aria-label="Footer"><div><b>${id?"Informasi":"Information"}</b>${L("home",t("home"))}${L("news",t("news"))}${L("articles",t("articles"))}${L("events",t("events"))}</div><div><b>${t("jobs")}</b>${LW.map(x=>L(x[0],x[4])).join("")}</div><div><b>${id?"Lainnya":"More"}</b>${L("library",t("library"))}${L("merch",t("merch"))}${L("pengurus",t("pengurus"))}${L("business",t("business"))}${L("about",t("about"))}</div></nav></div><div class="fl">\u00a9 2026 IKATA UPN Veteran Yogyakarta \u00b7 Prototype</div>`};
 const navHTML=p=>{const A=(r,l)=>`<a class="nv ${p==r?"on":""}" href="#${r}" ${p==r?'aria-current="page"':""}>${l}</a>`,cp=p.startsWith("lowongan"),more=["merch","pengurus","business","about"];
 return A("home",t("home"))+A("news",t("news"))+A("articles",t("articles"))+A("events",t("events"))+`<div class="dd"><a class="nv ${cp?"on":""}" href="#lowongan-pekerjaan">${t("jobs")} <span aria-hidden="true">\u25be</span></a><div class="ddm">${LW.map(x=>A(x[0],x[4])).join("")}</div></div>`+A("library",t("library"))+`<div class="dd"><button class="nv mb ${more.includes(p)?"on":""}" aria-haspopup="true">${S.lang=="id"?"Lainnya":"More"} <span aria-hidden="true">\u25be</span></button><div class="ddm">${more.map(r=>A(r,t(r))).join("")}</div></div><a class="nv adm" href="ikata-admin-prototype.html" title="IKATA admin dashboard">Admin</a><div class="mx">${langSw("ml")}${S.st?`<button class="nv" data-act="bell">Alerts ${S.notes.filter(n=>!n.r).length}</button>`:""}${S.inbox.length?`<button class="nv" data-act="inbox">${t("inbox")} ${S.inbox.length}</button>`:""}</div>`};
-let JS=null;
-const jobSplit=R=>{const sel=R.find(x=>x[1]==JS)||R[0],j=sel[0],ap=S.apps.includes(j.title),can=j.apply&&j.kind!="Scholarship";
-return`<div class="bento"><div class="sp5">${R.map(x=>{const o=x[0],on=x[1]==sel[1];return`<button class="jl ${on?"on":""}" data-act="jsel" data-i="${x[1]}" aria-pressed="${on}"><span class="av" style="margin:0">${ini(o.org)}</span><span style="flex:1;text-align:left"><b>${esc(o.title)}</b><br><span class="sm">${esc(o.org)}</span></span></button>`}).join("")}</div><div class="cd sp7" id="jd" style="align-self:start">${stripe}<div class="pd"><h2>${esc(j.title)}</h2><p class="sm">${esc(j.org)} \u00b7 ${j.kind}</p><p>${lockChip(j.vis)}${j.kind=="Final project"?'<span class="ch">Students</span>':""}</p><h3>Description</h3><p>${esc(j.desc)}</p><h3>Details</h3><div class="row"><span>Type</span><b>${j.kind}</b></div><div class="row"><span>Who can see it</span><b>${["Public","Members","Verified only"][j.vis]}</b></div><div class="row"><span>How to apply</span><b>${can?"In the portal":"Outside the portal"}</b></div><p>${can?(ap?`<b class="up">Applied</b>`:`<button data-act="japply" data-i="${sel[1]}">Apply</button>`):""}</p></div></div></div>`};
-const jobsPage=r=>{const L=LW.find(x=>x[0]==r),id=S.lang=="id",R=S.jb.map((j,i)=>[j,i]).filter(x=>x[0].kind==L[1]&&x[0].st=="Published"&&rank()>=x[0].vis&&(!JQ||(x[0].title+" "+x[0].org).toLowerCase().includes(JQ.toLowerCase())));
-return`<p><a href="#home" class="sm">\u2190 ${id?"Kembali":"Back"}</a></p><h2>${id?L[2]:L[3]}</h2>${ad("small",5)}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><input id="jq" value="${esc(JQ)}" placeholder="${id?"Cari posisi atau perusahaan":"Search title or company"}" style="max-width:340px" aria-label="Search"> ${rank()>1?`<button data-act="jpost">${id?"Pasang lowongan":"Post a listing"}</button>`:""}</div>${R.length?jobSplit(R):`<div class="cd pd" style="text-align:center"><p class="sm">${id?"Belum ada data ditampilkan":"No data to display"}</p></div>`}${S.apps.length?`<h3 style="margin-top:18px">${id?"Lamaran saya":"My applications"}</h3><div class="cd pd">${S.apps.map(a=>`<div class="row"><b>${esc(a)}</b><span class="ch">Sent</span></div>`).join("")}</div>`:""}`};
-document.addEventListener("change",e=>{if(e.target.id=="jq"){JQ=e.target.value;render()}});
+const jobCard=x=>{const j=x[0];return`<button class="jbcard" data-act="jopen" data-i="${x[1]}" aria-haspopup="dialog"><span class="jb-top"><span class="av">${ini(j.org)}</span><span class="jb-tt"><b>${esc(j.title)}</b><span class="sm">${esc(j.org)}</span></span></span><span class="sm jbdesc">${esc(j.desc)}</span><span class="jb-meta">${lockChip(j.vis)}<span class="ch">${j.kind}</span>${j.kind=="Final project"?'<span class="ch">Students</span>':""}${S.apps.includes(j.title)?'<span class="ch">Applied</span>':""}<span class="jb-more">${S.lang=="id"?"Lihat detail":"View details"} \u2192</span></span></button>`};
+const jobModal=i=>{const id=S.lang=="id",j=S.jb[i];if(!j)return;const ap=S.apps.includes(j.title),can=j.apply&&j.kind!="Scholarship";
+modal(`<h2>${esc(j.title)}</h2><p class="sm">${esc(j.org)}</p><p>${lockChip(j.vis)}<span class="ch">${j.kind}</span>${j.kind=="Final project"?'<span class="ch">Students</span>':""}</p><h3>${id?"Deskripsi":"Description"}</h3><p>${esc(j.desc)}</p><h3>${id?"Detail":"Details"}</h3><div class="row"><span>${id?"Jenis":"Type"}</span><b>${j.kind}</b></div><div class="row"><span>${id?"Siapa yang bisa melihat":"Who can see it"}</span><b>${(id?["Publik","Anggota","Hanya terverifikasi"]:["Public","Members","Verified only"])[j.vis]}</b></div><div class="row"><span>${id?"Cara melamar":"How to apply"}</span><b>${can?(id?"Di portal":"In the portal"):(id?"Di luar portal":"Outside the portal")}</b></div><p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${can?(ap?`<b class="up">${id?"Sudah dilamar":"Applied"}</b>`:`<button data-act="japply" data-i="${i}">${id?"Lamar":"Apply"}</button>`):""}<button class="g" data-act="close">${id?"Tutup":"Close"}</button></p>`)};
+const jobsFiltered=r=>{const L=LW.find(x=>x[0]==r),q=JQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+return S.jb.map((j,i)=>[j,i]).filter(x=>{const j=x[0];if(j.kind!=L[1]||j.st!="Published"||rank()<j.vis)return false;const hay=(j.title+" "+j.org+" "+j.desc+" "+(j.kind||"")+" "+L[2]+" "+L[3]).toLowerCase();return q.every(t=>hay.includes(t))})};
+const jobsResults=r=>{const id=S.lang=="id",R=jobsFiltered(r),n=R.length,q=JQ.trim();
+return`<p class="sm jmeta">${n} ${id?"lowongan":(n==1?"listing":"listings")}${q?` ${id?"untuk":"for"} \u201c${esc(q)}\u201d`:""}</p>`+(n?`<div class="jcards">${R.map(jobCard).join("")}</div>`:`<div class="cd pd" style="text-align:center"><h3>${id?"Tidak ada hasil":"No results"}</h3><p class="sm">${id?"Tidak ada lowongan yang cocok dengan kata kunci Anda.":"No listings match your keywords."}</p><button class="g" data-act="jclr">${id?"Hapus pencarian":"Clear search"}</button></div>`)};
+const jobsPage=r=>{const L=LW.find(x=>x[0]==r),id=S.lang=="id";
+return`<p><a href="#home" class="sm">\u2190 ${id?"Kembali":"Back"}</a></p><h2>${id?L[2]:L[3]}</h2>${ad("small",5)}<div class="jbar"><input id="jq" type="search" value="${esc(JQ)}" placeholder="${id?"Cari kata kunci, posisi, atau perusahaan":"Search keyword, title or company"}" autocomplete="off" aria-label="${id?"Cari lowongan":"Search listings"}">${rank()>1?`<button data-act="jpost">${id?"Pasang lowongan":"Post a listing"}</button>`:""}</div><div id="jres">${jobsResults(r)}</div>${S.apps.length?`<h3 style="margin-top:18px">${id?"Lamaran saya":"My applications"}</h3><div class="cd pd">${S.apps.map(a=>`<div class="row"><b>${esc(a)}</b><span class="ch">Sent</span></div>`).join("")}</div>`:""}`};
+document.addEventListener("input",e=>{
+if(e.target.id=="jq"){JQ=e.target.value;const el=$("#jres"),r=location.hash.slice(1);if(el&&LW.some(x=>x[0]==r))el.innerHTML=jobsResults(r)}
+else if(e.target.id=="gs"){const el=$("#gsr");if(el)el.innerHTML=gsHTML(e.target.value)}
+});
+const gsItem=(route,k,title,sub,i)=>`<a class="gsr-i" href="#${route}" data-act="gres" data-r="${route}" data-k="${k}"${i!=null?` data-i="${i}"`:""}><b>${esc(title)}</b>${sub?`<span class="sm">${esc(sub)}</span>`:""}</a>`;
+function gsHTML(q){
+const id=S.lang=="id",toks=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+if(!toks.length)return`<p class="gs-empty">${id?"Ketik untuk mencari lowongan, tugas akhir, beasiswa, artikel, perpustakaan, bisnis, dan anggota.":"Type to search jobs, final projects, scholarships, articles, library, businesses and members."}</p>`;
+const m=(...a)=>toks.every(x=>a.join(" ").toLowerCase().includes(x)),out=[];
+const pages=[["home",t("home")],["news",t("news")],["articles",t("articles")],["events",t("events")],["lowongan-pekerjaan",id?"Lowongan pekerjaan":"Jobs"],["lowongan-tugas-akhir",id?"Lowongan tugas akhir":"Final projects"],["lowongan-beasiswa",id?"Lowongan beasiswa":"Scholarships"],["library",t("library")],["merch",t("merch")],["pengurus",t("pengurus")],["business",t("business")],["about",t("about")]].filter(x=>m(x[1]));
+if(pages.length)out.push(`<h3>${id?"Halaman":"Pages"}</h3>`+pages.map(x=>gsItem(x[0],"page",x[1])).join(""));
+const J=S.jb.map((j,i)=>[j,i]).filter(x=>x[0].st=="Published"&&rank()>=x[0].vis&&m(x[0].title,x[0].org,x[0].desc,x[0].kind)).slice(0,6);
+if(J.length)out.push(`<h3>${id?"Lowongan":"Listings"}</h3>`+J.map(x=>gsItem(LW.find(k=>k[1]==x[0].kind)[0],"job",x[0].title,x[0].kind+" \u00b7 "+x[0].org,x[1])).join(""));
+const A2=S.ar.map((a,i)=>[a,i]).filter(x=>x[0].st=="Published"&&m(x[0].title,x[0].by,x[0].body,x[0].type)).slice(0,6);
+if(A2.length)out.push(`<h3>${t("articles")}</h3>`+A2.map(x=>gsItem("articles","article",x[0].title,x[0].type+" \u00b7 "+x[0].by,x[1])).join(""));
+const N=NEWS.map((n,i)=>[n,i]).filter(x=>rank()>=x[0][2]&&m(x[0][0],x[0][1],x[0][3])).slice(0,6);
+if(N.length)out.push(`<h3>${t("news")}</h3>`+N.map(x=>gsItem("news","news",x[0][0],x[0][1],x[1])).join(""));
+const L2=S.lib.map((l,i)=>[l,i]).filter(x=>x[0].st=="Published"&&m(x[0].title,x[0].auth,x[0].sum,x[0].type)).slice(0,6);
+if(L2.length)out.push(`<h3>${t("library")}</h3>`+L2.map(x=>gsItem("library","lib",x[0].title,x[0].type+" \u00b7 "+x[0].auth,x[1])).join(""));
+const BZ=S.bz.filter(b=>b.st=="Published"&&m(b.title,b.cat,b.desc,b.city,b.owner)).slice(0,6);
+if(BZ.length)out.push(`<h3>${t("business")}</h3>`+BZ.map(b=>gsItem("business","page",b.title,b.cat+" \u00b7 "+b.city)).join(""));
+const EVS=evAll().filter(r=>m(r[0][0],r[0][2],r[0][3])).slice(0,6);
+if(EVS.length)out.push(`<h3>${t("events")}</h3>`+EVS.map(r=>gsItem("events","page",r[0][0],r[0][1]+" \u00b7 "+r[0][2])).join(""));
+if(rank()>=2){const MM=MB.filter(mm=>m(mm.name,mm.city,String(mm.yr),mm.nim)).slice(0,6);if(MM.length)out.push(`<h3>${t("mdata")}</h3>`+MM.map(mm=>gsItem("members","member",mm.name,"Class of "+mm.yr+" \u00b7 "+mm.city,mm.id)).join(""))}
+return out.length?out.join(""):`<p class="gs-empty">${id?"Tidak ada hasil untuk":"No results for"} \u201c${esc(q.trim())}\u201d.</p>`}
+function globalSearch(){modal(`<h2>${S.lang=="id"?"Pencarian":"Search"}</h2><div class="gsbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gs" type="search" placeholder="${S.lang=="id"?"Cari apa saja\u2026":"Search anything\u2026"}" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div><div class="gsr" id="gsr">${gsHTML("")}</div>`)}
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.key=="/"||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=="k")){e.preventDefault();$(".ov")?$("#gs")?.focus():globalSearch()}});
 const PG={
 home(){const id=S.lang=="id",pa=ty=>S.ar.map((a,i)=>[a,i]).filter(x=>x[0].st=="Published"&&x[0].type==ty).slice(0,3),
 art=(ty,ti)=>`<div class="cd pd sp6"><h3>${ti}</h3>${pa(ty).map(x=>`<div class="row"><span><b>${esc(x[0].title)}</b><br><span class="sm">${esc(x[0].by)}</span></span><button class="g" data-act="hart" data-i="${x[1]}">Read</button></div>`).join("")||'<p class="sm">No articles yet.</p>'}</div>`,
@@ -1097,8 +1202,6 @@ ${s0}${art("Scientific",id?"Artikel ilmiah":"Scientific articles")}${art("Non-sc
 "lowongan-pekerjaan"(){return jobsPage("lowongan-pekerjaan")},"lowongan-tugas-akhir"(){return jobsPage("lowongan-tugas-akhir")},"lowongan-beasiswa"(){return jobsPage("lowongan-beasiswa")},
 news(){if(NV!=null)return newsDetail(NV);const s=ad("medium",1);return`<h2>${t("news")}</h2><div class="bento"><div class="${s?"sp8":""}"><div class="cd pd">${NEWS.map(newsRow).join("")}</div>${ad("small",2)}</div>${s?`<div class="sp4">${s}</div>`:""}</div>`},
 events(){const mine=S.evx.filter(x=>x.st!="Published"&&x.by==me());return`<h2>${t("events")}</h2>${ad("small",3)}${rank()>1?`<p><button data-act="cenew">Create an event</button></p>`:""}<div class="bento">${evAll().map(r=>`<div class="sp6">${ticket(r[0],r[1])}</div>`).join("")}</div>${mine.length?`<h3 style="margin-top:18px">My events</h3><div class="cd pd">${mine.map(x=>`<div class="row"><b>${esc(x.title)}</b><span class="ch">${x.st}</span></div>`).join("")}</div>`:""}`},
-jobs(){const tabs=["Job","Final project","Scholarship"],L=S.jb.map((j,i)=>[j,i]).filter(x=>x[0].kind==JT&&x[0].st=="Published"&&rank()>=x[0].vis);
-return`<h2>${t("jobs")}</h2><p>${tabs.map(k=>`<button class="${JT==k?"":"g"}" data-act="jt" data-k="${k}">${k}</button>`).join(" ")} ${rank()>1?`<button class="g" data-act="jpost">Post a listing</button>`:""}</p><div class="cd pd">${L.map(x=>{const j=x[0],ap=S.apps.includes(j.title);return`<div class="row"><span><b>${esc(j.title)}</b><br><span class="sm">${esc(j.org)}</span> ${lockChip(j.vis)}${j.kind=="Final project"?'<span class="ch">Students</span>':""}<br><span class="sm">${esc(j.desc)}</span></span>${j.apply&&j.kind!="Scholarship"?(ap?`<b class="up">Applied</b>`:`<button data-act="japply" data-i="${x[1]}">Apply</button>`):""}</div>`}).join("")||'<p class="sm">No listings here for your access level.</p>'}</div>${S.apps.length?`<h3 style="margin-top:18px">My applications</h3><div class="cd pd">${S.apps.map(a=>`<div class="row"><b>${esc(a)}</b><span class="ch">Sent</span></div>`).join("")}</div>`:""}`},
 assess(){if(rank()<2)return lockP("Self-assessment");const at=S.att;
 if(AS&&AS.i<20){const q=AS.i;return`<h2>Self-assessment</h2><div class="cd pd" style="max-width:560px"><div class="sm">${SEC[Math.floor(q/4)]} · Question ${q+1} of 20</div><div style="height:6px;background:var(--ln);border-radius:3px;margin:8px 0 16px"><div style="height:6px;width:${q*5}%;background:var(--mal);border-radius:3px"></div></div><h3>${QS[q]}</h3><p>${["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"].map((l,i)=>`<button class="g" data-act="aa" data-v="${i+1}" style="display:block;width:100%;margin:6px 0;text-align:left">${i+1}. ${l}</button>`).join("")}</p><p>${q>0?`<button class="g" data-act="aback">Back</button> `:""}<span class="sm">Press 1 to 5 on the keyboard. Only you can see your result.</span></p></div>`}
 const l=at[at.length-1],p=at[at.length-2];return`<h2>Self-assessment</h2><p><button data-act="astart">${l?"Take it again":"Start"}</button></p>${l?`<div class="bento"><div class="cd pd sp6"><h3>Latest result · ${l.d}</h3>${radar(l.v,p&&p.v)}<p class="sm">Grey outline: previous attempt.</p></div><div class="cd pd sp6"><h3>Summary</h3>${summ(l.v)}<h3>History</h3>${at.map(a=>`<div class="row"><span>${a.d}</span><b>${(a.v.reduce((x,y)=>x+y,0)/5).toFixed(1)} average</b></div>`).join("")}<p class="sm">Only you can see this.</p></div></div>`:`<div class="cd pd"><p>20 short questions on skills and motivation.</p></div>`}`},
@@ -1128,7 +1231,9 @@ $("#nav").innerHTML=navHTML(p);$("#ft").innerHTML=footHTML();
 $("#acct").innerHTML=langSw("hl")+(S.st?memBtn():`<button class="g" data-act="login">${t("login")}</button><button data-act="regwiz">${t("reg")}</button>`)+`<span class="ax">${S.st?`<button class="g" data-act="bell">Alerts ${S.notes.filter(n=>!n.r).length}</button>`:""}${S.inbox.length?`<button class="g" data-act="inbox">${t("inbox")} ${S.inbox.length}</button>`:""}</span>`;
 $("#demo").innerHTML=`<div class="dmb"><button data-act="dm" aria-expanded="${DM?"true":"false"}">Demo controls ${DM?"\u25b4":"\u25be"}</button><span>Demo data. No real members or payments.</span></div>`+(DM?`<div class="dmb dmp"><select id="rl" aria-label="Demo role"><option value="guest">Demo: Guest</option><option value="unverified">Demo: Unverified</option><option value="verified">Demo: Verified</option></select><select id="th" aria-label="Theme"><option value="system">Theme: Auto</option><option value="light">Light</option><option value="dark">Dark</option></select><select id="ad" aria-label="Ads"><option value="on">Demo: With ads</option><option value="off">Demo: Without ads</option></select><button data-act="admin">${t("admin")}</button><button data-act="reset">${t("reset")}</button></div>`:"");
 if(DM){$("#rl").value=S.role;$("#ad").value=S.ads?"on":"off";$("#th").value=S.theme}
-$("#app").innerHTML=PG[p]()}
+$("#app").innerHTML=PG[p]();syncHdH()}
+const syncHdH=()=>{const h=$("#hd");if(h)document.documentElement.style.setProperty("--hdh",Math.round(h.getBoundingClientRect().height)+"px")};
+addEventListener("resize",syncHdH);
 document.addEventListener("change",e=>{const i=e.target.id;if(i=="rl")stage({guest:0,unverified:1,verified:3}[e.target.value]);if(i=="th")set({theme:e.target.value});if(i=="ad")set({ads:e.target.value=="on"})});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
 if(a=="login")loginModal();
@@ -1145,11 +1250,10 @@ if(a=="cebk"||a=="cenx")ceGo(+b.dataset.s);
 if(a=="cfup"){const f=CE.fields,i=+b.dataset.i;if(i>0)[f[i-1],f[i]]=[f[i],f[i-1]];ceGo(2)}
 if(a=="cfdel"){CE.fields.splice(+b.dataset.i,1);ceGo(2)}
 if(a=="cesub"){S.evx.push({title:CE.et,date:CE.ed,place:CE.ep,desc:CE.edsc||"",aud:CE.ea||"General",cap:+CE.ecap,regOn:CE.ereg!="Off",fields:CE.fields||[],st:"Pending",by:me()});CE={};save();$(".ov")?.remove();render();toast("Event sent for approval")}
-if(a=="jt"){JT=b.dataset.k;render()}
 if(a=="btab"){BT=b.dataset.k;render()}
 if(a=="htab"){HT=b.dataset.k;render()}
 if(a=="jpost")jobForm();
-if(a=="japply"){$(".ov")?.remove();JA=+b.dataset.i;applyJob()}
+if(a=="japply"){if(rank()<2){toast("Only verified members can apply");return}$(".ov")?.remove();JA=+b.dataset.i;applyJob()}
 if(a=="cvup"){S.cv=1;save();$(".ov")?.remove();applyJob()}
 if(["eapp","erej","japp","jrej","bapp","brej","lapp","lrej"].includes(a)){const l={e:S.evx,j:S.jb,b:S.bz,l:S.lib}[a[0]],ok=a.endsWith("app");l[+b.dataset.i].st=ok?"Published":"Rejected";save();$(".ov")?.remove();render();toast(ok?"Approved and published":"Rejected")}
 if(a=="flip")b.classList.toggle("fl");
@@ -1177,16 +1281,25 @@ if(a=="att"){S.at[b.dataset.k]=1;S.notes.push({t:"Attendance recorded. +20 point
 if(a=="cert"){const e=evAll().find(x=>x[1]==b.dataset.k)[0];modal(`<div class="cert"><p class="sm">Certificate of attendance</p><h2>${esc(me())}</h2><p>attended</p><h3>${esc(e[0])}</h3><p class="sm">${e[1]} · ${esc(e[2])} · IKATA</p></div><p><button data-act="print">Print</button> <button class="g" data-act="close">Close</button></p>`)}
 if(a=="print")window.print();
 if(a=="mkp"){const m=$(".mk");m.classList.toggle("ps");b.textContent=m.classList.contains("ps")?"Play":"Pause"}
-if(a=="jsel"){JS=+b.dataset.i;render();if(innerWidth<900)$("#jd")?.scrollIntoView({behavior:"smooth"})}
+if(a=="jopen")jobModal(+b.dataset.i);
+if(a=="jclr"){JQ="";render();$("#jq")?.focus()}
+if(a=="gsearch")globalSearch();
+if(a=="gres"){e.preventDefault();const k=b.dataset.k,r=b.dataset.r,i=b.dataset.i;$(".ov")?.remove();
+if(k=="job"){const lr=LW.find(x=>x[1]==S.jb[+i].kind)[0];if(location.hash!="#"+lr)location.hash=lr;jobModal(+i)}
+else if(k=="article"){AV=+i;KEEP=1;location.hash=="#articles"?render():location.hash="articles"}
+else if(k=="news"){NV=+i;KEEP=1;location.hash=="#news"?render():location.hash="news"}
+else if(k=="lib")libModal(+i);
+else if(k=="member"){MQ={...MQ,q:MB[+i].name,p:0};location.hash=="#members"?render():location.hash="members"}
+else location.hash=="#"+r?render():location.hash=r}
 if(a=="libo")libModal(+b.dataset.i);
 if(a=="dm"){DM=DM?0:1;render()}
-if(a=="burger"){const h=$("#hd");h.classList.toggle("open");b.setAttribute("aria-expanded",h.classList.contains("open"))}
+if(a=="burger"){const h=$("#hd");h.classList.toggle("open");b.setAttribute("aria-expanded",h.classList.contains("open"));syncHdH()}
 if(a=="cdl")dlCard();
 if(a=="cpreq"){const m=modal(`<h2>Request a printed card</h2>`+form("cp",[{n:"cpo",l:"How should we deliver it?",o:["Pick up at the IKATA office","Send to my home address"],chk:v=>v.includes("home")&&!S.pf.home?"Add your home address in your profile first":""}],"Send request",v=>{S.cp=1;S.cpo=v.cpo;S.notes.push({t:"Printed card requested",r:0});save();m.close();render();toast("Request sent to the secretariat")}))}
 if(a=="cpok"){S.cp=2;S.notes.push({t:"Your member card is printed and ready",r:0});save();$(".ov")?.remove();render();toast("Marked as printed")}
 if(a=="lang")set({lang:b.dataset.l});
 if(a=="hart"){AV=+b.dataset.i;KEEP=1;location.hash="articles"}
-if(a=="jdet"){const i=+b.dataset.i,r=LW.find(x=>x[1]==S.jb[i].kind)[0];JS=i;if(location.hash=="#"+r)render();else location.hash=r}
+if(a=="jdet")jobModal(+b.dataset.i);
 if(a=="regwiz")regWiz();
 if(a=="inbox")mailBox();
 if(a=="admin")adminBox();
