@@ -80,7 +80,7 @@ Priority: **P0** = MVP, **P1** = v2.0 release, **P2** = later.
 - JOB-5 (P1) Final-project (Tugas Akhir) listings: same as jobs, restricted to student members.
 - JOB-6 (P1) Scholarship listings: same as jobs, never with an Apply button.
 - JOB-7 (P1) Member can see their application history.
-- JOB-8 (P1) Each kind has its own page (Jobs, Final projects, Scholarships), following ikataupn.or.id/lowongan. Layout: the list of listings on the left and the description of the selected listing on the right. With no data the page says "Belum ada data ditampilkan".
+- JOB-8 (P1) Each kind has its own page (Jobs, Final projects, Scholarships), following ikataupn.or.id/lowongan. A tab bar under the page title switches between the three kinds in one click, showing the visible listing count per tab and marking the active tab; it works on mobile and desktop, localised to the current language (Jobs / Final projects / Scholarships or Pekerjaan / Tugas akhir / Beasiswa). Layout, modeled on LinkedIn Jobs: a search bar (keyword and location) and filter chips (All / Easy apply / External / Organization; the apply chips are hidden on Scholarships, which never apply in the portal). On desktop (1000 px and up) the list of listings sits on the left and the description of the selected listing on the right, opening on the first result and with the selected row highlighted. On mobile the listings are shown as stacked cards, and tapping a card opens the description in a modal. With no data the page says "Belum ada data ditampilkan"; when filters return nothing it explains the empty state and offers to clear the filters.
 
 ### 4.6 Library (Perpustakaan)
 
